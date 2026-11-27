@@ -3,74 +3,170 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>acorde celeste</title>
+  <meta name="theme-color" content="#111d17">
+  <meta name="description" content="Acorde Celeste, hinário cifrado para violão no Android.">
+  <title>Acorde Celeste · Wnet</title>
   <style>
+    :root {
+      color-scheme: dark;
+      --fundo: #111d17;
+      --texto: #f4f4e8;
+      --suave: #c5d4cb;
+      --verde: #d6e8ac;
+    }
     * { box-sizing: border-box }
     body {
-      margin: 0; color: #f5f4e7; text-align: center;
-      font: 16px system-ui, sans-serif;
-      background: radial-gradient(ellipse at top, #355142, #101c17 65%);
+      margin: 0;
+      color: var(--texto);
+      font: 16px/1.5 system-ui, sans-serif;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 13%, #39534a 0, transparent 35rem),
+        radial-gradient(ellipse at 10% 66%, #263d33, transparent 43rem),
+        var(--fundo);
     }
-    header, footer { padding: 22px; background: #101c17 }
-    main { max-width: 1050px; margin: auto; padding: 26px 16px }
-    h1 { font: clamp(3rem, 11vw, 6rem) Georgia, serif; margin: 16px 0 24px }
-    h1 em { color: #d9efa3 }
-    .download {
-      display: inline-block; padding: 14px 24px; border-radius: 14px;
-      color: #142317; font-weight: 750; text-decoration: none;
-      background: linear-gradient(#ecf6d1, #bad78e);
-      box-shadow: 0 4px #66834f, 0 10px 22px #0006;
+    button, a { -webkit-tap-highlight-color: transparent }
+    button { font: inherit; cursor: pointer }
+    :focus-visible { outline: 3px solid var(--verde); outline-offset: 5px }
+    main { width: min(1080px, 100% - 36px); margin: auto }
+    .abertura { padding-top: clamp(30px, 7vw, 70px) }
+    .tipo {
+      margin: 0; color: var(--verde);
+      font-size: .875rem; letter-spacing: .08em;
     }
-    .destaque { display: flex; justify-content: center; gap: 20px; padding: 36px 12px }
-    .destaque img { width: min(36vw, 200px); transform: rotate(-7deg) }
-    .destaque img + img { transform: rotate(7deg) }
+    h1 {
+      margin: 13px 0 25px;
+      font: 400 clamp(3rem, 10vw, 6.8rem)/.98 Georgia, serif;
+      letter-spacing: -.055em;
+      text-shadow: 0 2px #15231b, 0 10px 23px #0007;
+    }
+    h1 em { color: var(--verde) }
+    h2 {
+      margin: 0 0 20px;
+      font: 400 clamp(1.8rem, 5vw, 2.7rem)/1.1 Georgia, serif;
+    }
+    a.download, a.download:visited {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 54px; padding: 13px 27px;
+      border: 1px solid #eff8d4; border-radius: 18px;
+      color: #17261b; text-decoration: none; font-weight: 750;
+      background: linear-gradient(155deg, #f2f6dc, #d5e7b1 55%, #b9d491);
+      box-shadow: inset 0 1px 2px #fff9, 0 4px #7b9564, 0 12px 24px #08130da6;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    a.download:hover { transform: translateY(-2px) }
+    a.download:active {
+      transform: translateY(3px);
+      box-shadow: inset 0 1px 2px #fff9, 0 1px #7b9564, 0 5px 14px #08130d80;
+    }
+    .palco {
+      display: flex; justify-content: center; align-items: center;
+      gap: clamp(14px, 5vw, 44px);
+      padding: 40px 12px 39px; perspective: 950px;
+      background: radial-gradient(ellipse at 50% 74%, #b9d49126, transparent 65%);
+    }
+    .palco .celular { width: min(34vw, 206px) }
+    .palco .celular:first-child { transform: rotateY(-11deg) rotateZ(-5deg) }
+    .palco .celular:last-child { transform: rotateY(11deg) rotateZ(5deg) }
     .celular {
-      display: block; width: 100%; height: auto;
-      border: 6px solid #526b5c; border-radius: 22px;
-      box-shadow: 3px 5px #182820, 7px 13px 22px #0007;
+      position: relative;
+      display: block; width: 100%; min-width: 0;
+      padding: clamp(5px, 1.25vw, 9px);
+      border: 1px solid #82998d; border-radius: clamp(18px, 5vw, 30px);
+      background: linear-gradient(145deg, #82998c, #435a4e 24%, #24372e 65%, #3b5146);
+      box-shadow: inset 1px 1px 2px #e2efe280, 2px 3px #33483d,
+                  4px 6px #20332a, 7px 15px 25px #050d0980;
     }
-    .galeria { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px }
+    .celular::before {
+      content: ""; position: absolute; z-index: 1;
+      top: clamp(9px, 2vw, 14px); left: 50%; transform: translateX(-50%);
+      width: 24%; height: clamp(5px, 1.4vw, 10px);
+      border-radius: 20px; background: #202b25;
+    }
+    .celular::after {
+      content: ""; position: absolute; right: -3px; top: 24%;
+      width: 3px; height: 13%; border-radius: 0 3px 3px 0;
+      background: linear-gradient(#849d90, #445a4f);
+    }
+    .celular img {
+      display: block; width: 100%; height: auto;
+      border-radius: clamp(12px, 3.6vw, 22px);
+      background: #eff1e8;
+    }
+    .telas, .sobre { border-top: 1px solid #82998d55; padding: 28px 0 }
+    .galeria { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px }
     figure { margin: 0 }
-    figcaption { margin-top: 10px }
-    .galeria button { width: 100%; border: 0; padding: 0; background: none; cursor: zoom-in }
-    section { margin: 36px 0 }
-    dialog { border: 1px solid #738c7a; border-radius: 20px; background: #263c31; color: white }
-    dialog::backdrop { background: #08120de8 }
-    dialog img { width: auto !important; max-width: 76vw; max-height: 75dvh; margin: auto }
-    dialog button { margin-bottom: 12px; padding: 8px 16px; cursor: pointer }
+    .galeria button {
+      width: 100%; max-width: 225px; padding: 0; border: 0;
+      background: none; border-radius: 24px; cursor: zoom-in;
+      transition: transform .18s ease;
+    }
+    .galeria button:hover { transform: translateY(-3px) }
+    figcaption, .sobre p { color: var(--suave) }
+    figcaption { margin-top: 12px; font-size: .9rem }
+    .sobre p { margin: 0 auto; max-width: 36ch }
+    footer {
+      margin: 0 auto 28px; width: min(1080px, 100% - 36px); padding: 25px 16px;
+      border: 1px solid #82998d55; border-radius: 23px;
+      background: radial-gradient(ellipse at top, #40594d, #24382f);
+      box-shadow: inset 0 1px #ffffff22, 0 10px 25px #0004;
+    }
+    footer p { color: var(--suave); margin: 0 0 13px }
+    dialog { padding: 0; border: 0; background: transparent; overflow: visible }
+    dialog::backdrop { background: #08130eea; backdrop-filter: blur(5px) }
+    .ampliada {
+      width: min(78vw, 320px, calc((100dvh - 110px) * .44));
+      margin: 0 auto;
+    }
+    .fechar-form {
+      display: flex; justify-content: flex-end;
+      margin-bottom: 12px;
+    }
+    .fechar {
+      width: 44px; height: 44px; padding: 0; border-radius: 50%;
+      border: 1px solid #91aa9b;
+      background: linear-gradient(#4d6558, #293e33);
+      color: var(--texto); font-size: 1.65rem; line-height: 1;
+      box-shadow: inset 0 1px #ffffff33, 0 4px 12px #0005;
+    }
     @media (max-width: 620px) {
-      .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 15px }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important }
     }
   </style>
 </head>
 <body>
-  <header><strong>Acorde Celeste</strong></header>
   <main>
-    <p>Hinário cifrado para violão</p>
-    <h1>Acorde <em>Celeste</em></h1>
-    <a class="Baixar" href="https://acorde-celeste-app.paddedalbatross2.chatgpt.site/Acorde-Celeste.apk">Baixar para Android</a>
+    <header class="abertura">
+      <p class="tipo">Hinário cifrado para violão</p>
+      <h1>Acorde <em>Celeste</em></h1>
+      <a class="download" href="https://acorde-celeste-app.paddedalbatross2.chatgpt.site/Acorde-Celeste.apk">Baixar para Android</a>
+      <div class="palco" id="palco"></div>
+    </header>
 
-    <div class="destaque" id="destaque"></div>
-
-    <section aria-labelledby="titulo-telas">
+    <section class="telas" aria-labelledby="titulo-telas">
       <h2 id="titulo-telas">Telas do app</h2>
       <div class="galeria" id="galeria"></div>
     </section>
 
-    <section>
+    <section class="sobre">
       <h2>Sobre</h2>
-      <p>Hinário cifrado com rolagem, retoma leitura e afinador.</p>
+      <p>Hinário cifrado com rolagem, retomada da leitura e afinador de violão.</p>
     </section>
   </main>
 
   <footer>
-    <p>Criado por wnet</p>
-    <a class="Baixar" href="https://acorde-celeste-app.paddedalbatross2.chatgpt.site/Acorde-Celeste.apk">Baixar para Android</a>
+    <p>Criado por Wnet</p>
+    <a class="download" href="https://acorde-celeste-app.paddedalbatross2.chatgpt.site/Acorde-Celeste.apk">Baixar para Android</a>
   </footer>
 
-  <dialog id="ampliacao" aria-label="Tela ampliada">
-    <form method="dialog"><button>Fechar</button></form>
-    <img class="celular" id="imagem-ampliada" alt="">
+  <dialog id="visualizador" aria-label="Tela ampliada">
+    <form class="fechar-form" method="dialog">
+      <button class="fechar" aria-label="Fechar">×</button>
+    </form>
+    <div class="celular ampliada"><img id="tela-ampliada" alt=""></div>
   </dialog>
 
   <script>
@@ -84,30 +180,31 @@
       ['menu', 'Menu de ferramentas']
     ];
 
-    const destaque = document.querySelector('#destaque');
+    const palco = document.querySelector('#palco');
     const galeria = document.querySelector('#galeria');
-    const dialogo = document.querySelector('#ampliacao');
-    const ampliada = document.querySelector('#imagem-ampliada');
+    const visualizador = document.querySelector('#visualizador');
+    const ampliada = document.querySelector('#tela-ampliada');
 
     telas.forEach(([arquivo, titulo], indice) => {
-      const imagem = document.createElement('img');
-      imagem.src = base + arquivo + '.webp';
-      imagem.alt = titulo;
-      imagem.className = 'celular';
-      imagem.width = 540;
-      imagem.height = 1204;
+      const celular = document.createElement('span');
+      celular.className = 'celular';
 
-      if (indice < 2) destaque.append(imagem.cloneNode());
+      const imagem = new Image(540, 1204);
+      imagem.alt = titulo;
+      imagem.src = base + arquivo + '.webp';
+      celular.append(imagem);
+
+      if (indice < 2) palco.append(celular.cloneNode(true));
       imagem.loading = 'lazy';
 
       const botao = document.createElement('button');
       botao.type = 'button';
       botao.setAttribute('aria-label', 'Ampliar ' + titulo);
-      botao.append(imagem);
+      botao.append(celular);
       botao.addEventListener('click', () => {
         ampliada.src = imagem.src;
         ampliada.alt = titulo;
-        dialogo.showModal();
+        visualizador.showModal();
       });
 
       const legenda = document.createElement('figcaption');
@@ -115,6 +212,10 @@
       const figura = document.createElement('figure');
       figura.append(botao, legenda);
       galeria.append(figura);
+    });
+
+    visualizador.addEventListener('click', (evento) => {
+      if (evento.target === visualizador) visualizador.close();
     });
   </script>
 </body>
